@@ -1,0 +1,75 @@
+import { createBrowserRouter } from "react-router-dom";
+import App from "../App";
+import AdminPanel from "../pages/AdminPanel";
+import AllProducts from "../pages/AllProducts";
+import AllUsers from "../pages/AllUsers";
+import Analytics from "../pages/Analytics";
+import Cart from "../pages/Cart";
+import CategoryProduct from "../pages/CategoryProduct";
+import HomePage from "../pages/HomePage";
+import Login from "../pages/Login";
+import KhaltiButton from "../pages/Payment";
+import ProductDetails from "../pages/ProductDetails";
+import SearchProduct from "../pages/SearchProduct";
+import SignUp from "../pages/SignUp";
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      {
+        path: "",
+        element: <HomePage />,
+      },
+      {
+        path: "signin",
+        element: <Login />,
+      },
+
+      {
+        path: "sign-up",
+        element: <SignUp />,
+      },
+      {
+        path: "product-category",
+        element: <CategoryProduct />,
+      },
+      {
+        path: "product/:id",
+        element: <ProductDetails />,
+      },
+      {
+        path: "cart",
+        element: <Cart />,
+      },
+
+      {
+        path: "payment",
+        element: <KhaltiButton />,
+      },
+      {
+        path: "search",
+        element: <SearchProduct />,
+      },
+      {
+        path: "admin-panel",
+        element: <AdminPanel />,
+        children: [
+          {
+            path: "all-users",
+            element: <AllUsers />,
+          },
+          {
+            path: "all-products",
+            element: <AllProducts />,
+          },
+          {
+            path: "analytics",
+            element: <Analytics />,
+          },
+        ],
+      },
+    ],
+  },
+]);
+export default router;
